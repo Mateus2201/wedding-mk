@@ -3,6 +3,7 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { MapPin, Sparkles, ExternalLink } from "lucide-react";
 import pousadaImage from "@/assets/pousada-dunas-da-guarda.jpg.asset.json";
+import ceremonyImage from "@/assets/rosauros.webp";
 import { wedding } from "@/lib/wedding";
 import ColorPalette from "./ColorPalette";
 
@@ -26,6 +27,7 @@ const events: WeddingEvent[] = [
     address: wedding.address,
     description:
       "Um momento para celebrar, diante de Deus e das nossas testemunhas, o início de uma vida a dois.",
+    image: ceremonyImage,
     link: wedding.ceremonyMapLink,
   },
   {
