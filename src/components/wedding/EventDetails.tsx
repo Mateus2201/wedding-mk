@@ -2,8 +2,6 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { MapPin, Sparkles, ExternalLink } from "lucide-react";
-// Foto da cerimônia na Beach House Beira Mar — guardada caso a gente volte atrás.
-// import beachHouseImage from "@/assets/beach-house-beira-mar.jpg.asset.json";
 import pousadaImage from "@/assets/pousada-dunas-da-guarda.jpg.asset.json";
 import { wedding } from "@/lib/wedding";
 import ColorPalette from "./ColorPalette";
@@ -15,34 +13,30 @@ type WeddingEvent = {
   venue: string;
   address?: string;
   description: string;
-  image: string;
+  image?: string;
   link: string;
 };
 
 const events: WeddingEvent[] = [
-  /* --- Cerimônia na Beach House Beira Mar: fora do ar, mas guardada caso a gente volte atrás.
-     Para reativar, descomente este bloco e a linha de import da foto lá em cima. ---
   {
     title: "A Cerimônia",
     time: wedding.ceremonyTime,
     location: wedding.venue,
     venue: `${wedding.city}, ${wedding.state}`,
-    // address: wedding.address,
+    address: wedding.address,
     description:
       "Um momento para celebrar, diante de Deus e das nossas testemunhas, o início de uma vida a dois.",
-    image: beachHouseImage.url,
-    link: "https://share.google/S3FGbP0ZLEsfhdoB9",
+    link: wedding.ceremonyMapLink,
   },
-  --- fim do bloco guardado --- */
   {
     title: "A Recepção",
     time: wedding.lunchTime,
-    location: "Pousada Dunas da Guarda",
-    venue: `${wedding.city}, ${wedding.state}`,
+    location: wedding.receptionVenue,
+    venue: `${wedding.receptionCity}, ${wedding.state}`,
     description:
       "Depois da cerimônia, seguimos juntos para o jantar de celebração.",
     image: pousadaImage.url,
-    link: "https://share.google/tlGD5yLgRIfUFKQSM",
+    link: wedding.receptionMapLink,
   },
 ];
 
@@ -65,15 +59,21 @@ const EventCard = ({
       className="group"
     >
       {/* Event Image */}
-      <div className="relative overflow-hidden mb-0">
-        <motion.img
-          src={event.image}
-          alt={event.title}
-          className="w-full aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+      <div className="relative overflow-hidden bg-accent/30">
+        {event.image && (
+          <>
+            <motion.img
+              src={event.image}
+              alt={event.title}
+              className="w-full aspect-[16/10] object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          </>
+        )}
         {/* Time badge */}
-        <div className="absolute bottom-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-2">
+        <div className={`inline-block bg-white/95 backdrop-blur-sm px-4 py-2 ${
+          event.image ? "absolute bottom-4 left-4" : "m-4"
+        }`}>
           <span className="font-serif text-lg text-foreground">
             {event.time ?? "A confirmar"}
           </span>

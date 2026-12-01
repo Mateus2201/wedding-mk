@@ -21,12 +21,16 @@ export const wedding = {
   // Guests' response deadline — set to null to hide the date from the page.
   rsvpDeadline: "6 de dezembro de 2026" as string | null,
 
-  venue: "Pousada Dunas da Guarda",
-  city: "Guarda do Embaú, Palhoça",
+  venue: "Pousada Residencial Rosauros",
+  ceremonyMapLink: "https://share.google/EZTjlgowXrvTtghLF",
+  city: "Praia de Cima, Pinheira, Palhoça",
   state: "Santa Catarina",
   country: "Brasil",
-  address: "Guarda do Embaú, Palhoça — Santa Catarina, Brasil",
-  locationLine: "Guarda do Embaú • Palhoça, Santa Catarina",
+  address: "Rua Manoel Martins, 273",
+  locationLine: "Praia de Cima, Pinheira • Palhoça, Santa Catarina",
+  receptionVenue: "Pousada Dunas da Guarda",
+  receptionCity: "Guarda do Embaú, Palhoça",
+  receptionMapLink: "https://share.google/tlGD5yLgRIfUFKQSM",
 
   // Official wedding palette, shown in this exact order.
   palette: [
