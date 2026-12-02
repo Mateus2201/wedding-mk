@@ -8,11 +8,35 @@ Deno.serve(async req => {
   try {
     const input = await req.json();
     if (input.action === "catalog") return json(await catalog());
-    if (input.action === "checkout") {
+    if (input.action === "checkout" || input.action === "pix-contribution") {
+      if (!z.string().url().max(200).safeParse(input.origin).success) return json({ error: "Origem inválida." }, 400);
+      const origin = new URL(input.origin).origin;
+      if (!/^https:\/\/([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev)$|^http:\/\/localhost(:\d+)?$/.test(origin)) return json({ error: "Origem inválida." }, 400);
+      if (input.action === "pix-contribution") {
+        const amount = z.number().int().positive().max(2147483647).safeParse(input.amount_cents);
+        if (!amount.success) return json({ error: "Informe um valor válido." }, 400);
+        const id = crypto.randomUUID();
+        const token = crypto.randomUUID();
+        const db = database();
+        const { error } = await db.from("gift_orders").insert({
+          id, lookup_token: token, provider: PROVIDER, provider_reference: id,
+          guest_name: "Convidado", email: "", anonymous: true, method: "pix", amount_cents: amount.data,
+        });
+        if (error) return json({ error: "Não foi possível iniciar o presente." }, 500);
+        try {
+          const checkoutUrl = await createCheckoutLink({
+            orderNsu: id, items: [{ description: "Presente de casamento", quantity: 1, price: amount.data }],
+            redirectUrl: `${origin}/presentes/obrigado?pedido=${token}&origem=pix`,
+            webhookUrl: `${Deno.env.get("SUPABASE_URL")}/functions/v1/gift-payment-webhook`,
+          });
+          return json({ checkoutUrl });
+        } catch {
+          await db.from("gift_orders").update({ status: "failed" }).eq("id", id).eq("status", "pending");
+          return json({ error: "Não foi possível abrir a InfinitePay. Tente novamente." }, 502);
+        }
+      }
       const p = checkout.safeParse(input);
       if (!p.success) return json({ error: "Confira os dados do presente e do convidado." }, 400);
-      const origin = new URL(p.data.origin).origin;
-      if (!/^https:\/\/([a-z0-9-]+\.)*(lovable\.app|lovableproject\.com|lovable\.dev)$|^http:\/\/localhost(:\d+)?$/.test(origin)) return json({ error: "Origem inválida." }, 400);
       const db = database();
       const { data: r, error } = await db.rpc("reserve_gifts", { p_guest_name: p.data.name, p_email: p.data.email, p_message: p.data.message, p_anonymous: p.data.anonymous, p_method: p.data.method, p_items: p.data.items });
       if (error || !r) return json({ error: "Alguns presentes não estão mais disponíveis." }, 409);

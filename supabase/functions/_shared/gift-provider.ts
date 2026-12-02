@@ -3,8 +3,8 @@ export const PROVIDER = "infinitepay";
 const HANDLE = "mateus-viana-m22";
 const API = "https://api.checkout.infinitepay.io";
 export type LinkItem = { description: string; quantity: number; price: number };
-export async function createCheckoutLink(input: { orderNsu: string; items: LinkItem[]; redirectUrl: string; webhookUrl: string; name: string; email: string }) {
-  const res = await fetch(`${API}/links`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handle: HANDLE, items: input.items, order_nsu: input.orderNsu, redirect_url: input.redirectUrl, webhook_url: input.webhookUrl, customer: { name: input.name, email: input.email } }) });
+export async function createCheckoutLink(input: { orderNsu: string; items: LinkItem[]; redirectUrl: string; webhookUrl: string; name?: string; email?: string }) {
+  const res = await fetch(`${API}/links`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ handle: HANDLE, items: input.items, order_nsu: input.orderNsu, redirect_url: input.redirectUrl, webhook_url: input.webhookUrl, customer: input.name ? { name: input.name, email: input.email } : undefined }) });
   const data = await res.json().catch(() => ({}));
   const url = data?.url ?? data?.link;
   if (!res.ok || typeof url !== "string" || !url.startsWith("https://")) { console.error("infinitepay links", res.status, JSON.stringify(data)); throw new Error("Não foi possível gerar o link de pagamento."); }

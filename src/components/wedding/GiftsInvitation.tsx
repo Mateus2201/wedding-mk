@@ -1,12 +1,42 @@
 import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Gift, Sparkles } from "lucide-react";
 import { wedding } from "@/lib/wedding";
 
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { money } from "@/lib/gifts";
+import { wishlistApi } from "@/lib/wishlist-api";
+
 const GiftsInvitation = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
+
+  const [cents, setCents] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function startPayment(event: React.FormEvent) {
+    event.preventDefault();
+    if (busy || !cents) return;
+    setError("");
+    setBusy(true);
+    try {
+      const { checkoutUrl } = await wishlistApi<{ checkoutUrl: string }>("pix-contribution", {
+        amount_cents: cents,
+        origin: window.location.origin,
+      });
+      const url = new URL(checkoutUrl);
+      if (url.protocol !== "https:") throw new Error("Link de pagamento inválido.");
+      window.location.assign(url.href);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Tente novamente.");
+      setBusy(false);
+    }
+  }
 
   return (
     <section className="py-20 md:py-28 bg-background border-t border-border/60">
@@ -39,11 +69,33 @@ const GiftsInvitation = () => {
           </p>
 
           <p className="text-muted-foreground mt-4 leading-relaxed">
-            Para quem deseja nos presentear e fazer parte da construção do
-            nosso novo lar, preparamos um espaço especial onde é possível
-            contribuir com qualquer valor, de forma simples e segura, via Pix
-            ou cartão.
+            Se quiser nos presentear, <strong>nossa preferência é pelo Pix.</strong> Escolha o valor que desejar para nos ajudar a montar nosso novo lar.
           </p>
+
+          <div className="mt-6">
+            <Dialog>
+              <DialogTrigger asChild><Button>Presenteie por Pix aqui</Button></DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Presenteie por Pix</DialogTitle>
+                  <DialogDescription>Digite o valor do presente. Na próxima tela, escolha Pix na InfinitePay para concluir.</DialogDescription>
+                </DialogHeader>
+                <form onSubmit={startPayment} className="space-y-4">
+                  <Label htmlFor="gift-pix-value">Valor do presente</Label>
+                  <Input id="gift-pix-value" type="text" inputMode="numeric" autoFocus
+                    placeholder="R$ 0,00" value={cents ? money(cents) : ""}
+                    onChange={event => {
+                      const value = Number(event.target.value.replace(/\D/g, ""));
+                      if (value <= 2147483647) setCents(value);
+                    }} />
+                  {error && <p role="alert" className="text-destructive">{error}</p>}
+                  <Button className="w-full" type="submit" disabled={!cents || busy}>
+                    {busy ? "Abrindo pagamento…" : "Continuar na InfinitePay"}
+                  </Button>
+                </form>
+              </DialogContent>
+            </Dialog>
+          </div>
 
           <Link
             to="/presentes"
