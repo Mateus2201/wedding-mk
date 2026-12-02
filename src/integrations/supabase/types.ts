@@ -19,6 +19,7 @@ export type Database = {
           id: string
           name: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -39,6 +40,7 @@ export type Database = {
           order_id: string
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           category?: string | null
@@ -91,6 +93,7 @@ export type Database = {
           provider_reference: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           anonymous?: boolean
@@ -142,6 +145,7 @@ export type Database = {
           sort_order: number
           target_cents: number | null
         }
+        ComputedFields: never
         Insert: {
           available?: boolean
           category_id?: string | null
@@ -193,6 +197,7 @@ export type Database = {
           provider: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           event_id: string
@@ -230,6 +235,7 @@ export type Database = {
           name: string
           party_size: number
         }
+        ComputedFields: never
         Insert: {
           attending: boolean
           created_at?: string
