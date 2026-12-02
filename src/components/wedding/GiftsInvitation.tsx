@@ -18,7 +18,7 @@ const GiftsInvitation = () => {
           transition={{ duration: 0.8 }}
           className="max-w-xl mx-auto text-center"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-[0.65rem] tracking-[0.25em] uppercase text-muted-foreground">
+          <span className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-[calc(0.65rem+2px)] tracking-[0.25em] uppercase text-muted-foreground">
             <Sparkles className="w-3 h-3" strokeWidth={1.5} />
             Um carinho especial
           </span>

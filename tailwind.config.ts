@@ -1,5 +1,10 @@
 import type { Config } from "tailwindcss";
 
+const largerFont = (size: string, lineHeight: string): [string, string] => [
+  `calc(${size} + 2px)`,
+  lineHeight === "1" ? lineHeight : `calc(${lineHeight} + 2px)`,
+];
+
 export default {
   darkMode: ["class"],
   content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
@@ -13,6 +18,21 @@ export default {
       },
     },
     extend: {
+      fontSize: {
+        xs: largerFont("0.75rem", "1rem"),
+        sm: largerFont("0.875rem", "1.25rem"),
+        base: largerFont("1rem", "1.5rem"),
+        lg: largerFont("1.125rem", "1.75rem"),
+        xl: largerFont("1.25rem", "1.75rem"),
+        "2xl": largerFont("1.5rem", "2rem"),
+        "3xl": largerFont("1.875rem", "2.25rem"),
+        "4xl": largerFont("2.25rem", "2.5rem"),
+        "5xl": largerFont("3rem", "1"),
+        "6xl": largerFont("3.75rem", "1"),
+        "7xl": largerFont("4.5rem", "1"),
+        "8xl": largerFont("6rem", "1"),
+        "9xl": largerFont("8rem", "1"),
+      },
       fontFamily: {
         serif: ['Playfair Display', 'Georgia', 'serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],

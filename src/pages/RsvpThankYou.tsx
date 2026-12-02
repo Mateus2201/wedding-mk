@@ -43,7 +43,7 @@ const RsvpThankYou = () => {
             : "Agradecemos de coração por fazer parte da nossa história! ♡"}
         </p>
 
-        <span className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-[0.65rem] tracking-[0.25em] uppercase text-muted-foreground mt-12">
+        <span className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-1.5 text-[calc(0.65rem+2px)] tracking-[0.25em] uppercase text-muted-foreground mt-12">
           <Sparkles className="w-3 h-3" strokeWidth={1.5} />
           Um carinho especial
         </span>
