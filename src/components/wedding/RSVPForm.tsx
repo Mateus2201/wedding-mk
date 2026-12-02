@@ -3,7 +3,7 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
-import rsvpPhoto from "@/assets/rsvp-photo.jpg";
+import rsvpPhoto from "@/assets/rsvp-photo.webp";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
@@ -101,25 +101,26 @@ const RSVPForm = () => {
 
         {/* Two Column Layout */}
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 max-w-6xl mx-auto items-center">
-          {/* Decorative Image */}
+          {/* Couple's photo */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isHeaderInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="relative hidden lg:block"
+            className="relative order-last mx-auto w-full max-w-md lg:order-none lg:max-w-none"
           >
             <div className="relative">
               <img
                 src={rsvpPhoto}
-                alt="Flores do casamento"
-                className="w-full aspect-[3/4] object-cover"
+                alt={`${wedding.partnerOne} e ${wedding.partnerTwo}`}
+                loading="lazy"
+                className="w-full aspect-[4/3] object-cover lg:aspect-[3/4]"
               />
               {/* Decorative frame */}
               <div className="absolute inset-0 border border-rose/30 m-6 pointer-events-none" />
             </div>
             {/* Floating quote */}
             <motion.div 
-              className="absolute -bottom-8 -right-8 bg-background p-6 shadow-xl max-w-[250px]"
+              className="absolute -bottom-8 -right-8 hidden bg-background p-6 shadow-xl max-w-[250px] lg:block"
               initial={{ opacity: 0, y: 20 }}
               animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.5 }}
