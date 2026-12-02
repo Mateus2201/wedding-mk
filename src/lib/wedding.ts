@@ -39,6 +39,6 @@ export const wedding = {
     { name: "Bege natural", hex: "#C6B49D", use: "Traje e detalhes" },
     { name: "Verde oliva", hex: "#68735B", use: "Traje e detalhes" },
     { name: "Verde sálvia", hex: "#A3AA91", use: "Detalhes delicados" },
-    { name: "Laranja queimado", hex: "#CC4C00", use: "Detalhes e decoração" },
+    { name: "Terracota", hex: "#CC4C00", use: "Detalhes e decoração" },
   ],
 } as const;
