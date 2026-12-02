@@ -7,6 +7,7 @@
 - [ ] Ativar pagamentos reais: aguarda conexão e credenciais do provedor.
 
 # Site
+- [x] Prévia de compartilhamento com foto do mar, nomes e data do convite, em imagem própria de 1200 × 630.
 - [x] Hero com vídeo do mar em loop contínuo no lugar da foto fixa.
 - [x] Paginação de 12 presentes, filtros por ambiente e faixa de preço, botão flutuante do carrinho no celular.
 - [x] Painel dos noivos em uma única página com abas; senha pedida uma só vez.
